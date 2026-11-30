@@ -469,8 +469,8 @@ endif
 	$(INSTALL_BIN) ./files/wifi_testmode.init $(1)/etc/init.d/wifi_testmode
 	$(INSTALL_BIN) ./files/wifi_fw_path.init $(1)/etc/init.d/wifi_fw_path
 	$(INSTALL_BIN) ./files/wifi_msp.init $(1)/etc/init.d/wifi_msp
-	$(INSTALL_DIR) $(1)/usr/sbin
-	$(INSTALL_BIN) ./files/mwctl $(1)/usr/sbin/mwctl
+	#$(INSTALL_DIR) $(1)/usr/sbin
+	#$(INSTALL_BIN) ./files/mwctl $(1)/usr/sbin/mwctl
 	$(INSTALL_DIR) $(1)/sbin
 	$(INSTALL_BIN) ./files/wifi-testmode.sh $(1)/sbin/testmode.sh
 	$(INSTALL_BIN) ./files/wifi-launch_testmode.sh $(1)/sbin/launch_testmode.sh
