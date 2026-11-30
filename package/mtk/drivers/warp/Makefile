@@ -113,7 +113,7 @@ endef
 define KernelPackage/warp-mt7987
 $(call KernelPackage/warp)
   TITLE+= (MT7987)
-  DEPENDS:=@TARGET_mediatek_filogic_hwifi +kmod-mediatek_hnat
+  DEPENDS:=+kmod-mediatek_hnat
   VARIANT:=mt7987
   DEFAULT_VARIANT:=
   PROVIDES:=kmod-warp-hwifi
