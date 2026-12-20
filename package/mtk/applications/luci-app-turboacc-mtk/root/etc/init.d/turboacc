@@ -70,28 +70,25 @@ start_service() {
 
 	local fullcone
 	config_get "fullcone" "config" "fullcone" "2"
-	if [ -w "/proc/sys/net/netfilter/nf_conntrack_nat_mode" ]; then
-		echo "$fullcone" > "/proc/sys/net/netfilter/nf_conntrack_nat_mode" 2>"/dev/null"
-	fi
+	echo "$fullcone" > /proc/sys/net/netfilter/nf_conntrack_nat_mode
 
 	local tcpcca
 	config_get "tcpcca" "config" "tcpcca" "cubic"
 	sysctl -w net.ipv4.tcp_congestion_control="$tcpcca" >"/dev/null"
 
+	/etc/init.d/firewall restart >"/dev/null" 2>&1
 }
 
 reload_service() {
-	start
+        start
 }
 
 stop_service() {
+	# netifd owns the wireless interfaces. Never call rc.common's stop()
+	# from this callback: it calls stop_service() again.
 	set_hnat_enabled 0
-	if [ -w "/proc/sys/net/netfilter/nf_conntrack_nat_mode" ]; then
-		echo "0" > "/proc/sys/net/netfilter/nf_conntrack_nat_mode" 2>"/dev/null"
-	fi
-	sysctl -w net.ipv4.tcp_congestion_control=cubic >"/dev/null" 2>&1
 }
 
 service_triggers() {
-	procd_add_reload_trigger "turboacc"
+        procd_add_reload_trigger "turboacc"
 }
